@@ -19,18 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This MIT licence covers the software and documentation in this repository
-(radar_toyota/, firmware_esp32/ and the scripts). The hardware design in
-placa/ is licensed under the CERN Open Hardware Licence Version 2 - Permissive
-(CERN-OHL-P-2.0): see placa/LICENSE.
-
-Third-party files keep their own licences:
-- radar_toyota/radar_tss2.dbc and radar_toyota/coche_toyota.dbc come from
-  opendbc (https://github.com/commaai/opendbc), MIT licence, (c) comma.ai.
-- The camera messages in radar_toyota/camara_corolla_uk.log and the data in
-  radar_toyota/herramientas_pc/ were extracted from the public
-  commaCarSegments dataset by comma.ai
-  (https://huggingface.co/datasets/commaai/commaCarSegments).

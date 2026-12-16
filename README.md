@@ -101,7 +101,7 @@ This is an independent hobby project. It is not affiliated with or endorsed by T
 
 - **Software and documentation:** [MIT](LICENSE).
 - **Hardware design** in `placa/`: [CERN-OHL-P-2.0](placa/LICENSE).
-- **Third-party files** keep their own licences: see [LICENSE](LICENSE).
+- **Third-party files** keep their own licences: see [NOTICE](NOTICE).
 
 © 2026 [alvarod.es](https://alvarod.es)
 
