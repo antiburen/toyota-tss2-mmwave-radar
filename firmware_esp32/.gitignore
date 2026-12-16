@@ -1,0 +1,11 @@
+# Compilación de ESP-IDF y componentes descargados
+build/
+build_demo/
+managed_components/
+# sdkconfig se genera y guarda las contraseñas del wifi: no se sube (la base es sdkconfig.defaults)
+sdkconfig
+sdkconfig.old
+# Contraseñas (el ejemplo, secretos.defaults.ejemplo, sí se sube)
+secretos.defaults
+# Pruebas en el PC
+pruebas_pc/compilado/

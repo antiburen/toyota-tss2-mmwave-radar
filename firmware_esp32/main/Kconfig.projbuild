@@ -1,0 +1,93 @@
+menu "Radar TSS2"
+
+    menu "Wifi"
+        config RADAR_AP_SSID
+            string "Nombre del wifi propio (punto de acceso)"
+            default "radar"
+
+        config RADAR_AP_CLAVE
+            string "Contraseña del wifi propio"
+            default ""
+            help
+                8 caracteres o más (WPA2). Vacía = red abierta, sin contraseña.
+                No la pongas en sdkconfig.defaults (va a git): usa secretos.defaults o menuconfig.
+
+        config RADAR_AP_CANAL
+            int "Canal del wifi propio"
+            range 1 13
+            default 6
+            help
+                Si además se conecta al móvil, el punto de acceso pasa al canal del móvil.
+
+        config RADAR_STA_SSID
+            string "Wifi al que conectarse además (hotspot del móvil)"
+            default ""
+            help
+                Vacío = ninguno: solo el wifi propio. Si se pone, el radar está en las dos redes a la vez.
+
+        config RADAR_STA_CLAVE
+            string "Contraseña de ese wifi"
+            default ""
+
+        config RADAR_NOMBRE_MDNS
+            string "Nombre en la red (mDNS)"
+            default "radar"
+            help
+                La pantalla queda en http://NOMBRE.local además de en la IP.
+    endmenu
+
+    config RADAR_PUERTO_WEB
+        int "Puerto del servidor web"
+        default 80
+
+    config RADAR_MAX_CLIENTES_SSE
+        int "Navegadores a la vez en /datos"
+        range 1 6
+        default 4
+
+    config RADAR_VELOCIDAD_INICIAL
+        int "Velocidad que se le dice al radar al arrancar (km/h)"
+        range 0 200
+        default 0
+        help
+            0 = radar quieto: da más pistas (admite los objetos quietos). Se cambia desde la pantalla.
+
+    config RADAR_BUS_COCHE_SOLO_ESCUCHA
+        bool "Bus del coche solo escuchando (sin ACK ni diagnóstico)"
+        default n
+        help
+            En el banco el radar necesita que alguien confirme (ACK) sus tramas del bus del coche, como hacía
+            can0 de la Raspberry, así que por defecto el ESP32 participa en el bus (pero solo transmite cuando
+            se pide el diagnóstico en /dtc). En un coche de verdad, mejor solo escuchar: entonces /dtc no funciona.
+
+    config RADAR_DEMO
+        bool "Modo demostración (sin radar ni transceptores)"
+        default n
+        help
+            Reproduce en bucle 40 s grabados en el campo (2026-11-06, 12:17:27, personas andando por los lados)
+            en lugar de leer el radar, para probar el wifi y la pantalla con el ESP32 suelto. La cámara se sigue
+            emulando, con el bus privado en bucle interno (sin transceptor, lo que manda le vuelve a él) para
+            comprobar los periodos. No usar con el radar conectado.
+
+    menu "Batería"
+        config RADAR_BATERIA_CAIDA_DIODO_MV
+            int "Caída del diodo de entrada D1 (mV)"
+            default 400
+            help
+                El divisor mide después de D1 y F1: se lee 0,3-0,5 V menos que la batería, según el consumo.
+
+        config RADAR_BATERIA_AJUSTE_PERMIL
+            int "Ajuste de calibración (1000 = sin corregir)"
+            range 900 1100
+            default 1000
+            help
+                Para calibrar un punto con un polímetro: AJUSTE = 1000 * (tensión real - caída) / (leída - caída).
+
+        config RADAR_BATERIA_MINIMA_MV
+            int "Por debajo de esto no se informa (mV)"
+            default 3000
+            help
+                Sin batería (alimentado solo por el USB) el divisor lee casi 0: entonces no se manda el campo.
+    endmenu
+
+endmenu

@@ -1,0 +1,114 @@
+VERSION ""
+
+
+NS_ :
+    CM_
+    VAL_
+
+BS_:
+
+BU_: XXX
+
+BO_ 436 TRACK_C_0: 8 XXX
+ SG_ COUNTER : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ LONG_DIST_C : 14|15@0+ (0.01,0) [0|327.67] "m" XXX
+ SG_ ANGLE_C : 31|8@0- (0.6,0) [-76.8|76.2] "deg" XXX
+ SG_ FLAGS_C : 39|8@0+ (1,0) [0|255] "" XXX
+ SG_ FLAGS2_C : 47|2@0+ (1,0) [0|3] "" XXX
+ SG_ LAT_DIST_C : 44|13@0- (0.01,0) [-40.96|40.95] "m" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 437 TRACK_C_1: 8 XXX
+ SG_ COUNTER : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ LONG_DIST_C : 14|15@0+ (0.01,0) [0|327.67] "m" XXX
+ SG_ ANGLE_C : 31|8@0- (0.6,0) [-76.8|76.2] "deg" XXX
+ SG_ FLAGS_C : 39|8@0+ (1,0) [0|255] "" XXX
+ SG_ FLAGS2_C : 47|2@0+ (1,0) [0|3] "" XXX
+ SG_ LAT_DIST_C : 44|13@0- (0.01,0) [-40.96|40.95] "m" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 438 TRACK_C_2: 8 XXX
+ SG_ COUNTER : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ LONG_DIST_C : 14|15@0+ (0.01,0) [0|327.67] "m" XXX
+ SG_ ANGLE_C : 31|8@0- (0.6,0) [-76.8|76.2] "deg" XXX
+ SG_ FLAGS_C : 39|8@0+ (1,0) [0|255] "" XXX
+ SG_ FLAGS2_C : 47|2@0+ (1,0) [0|3] "" XXX
+ SG_ LAT_DIST_C : 44|13@0- (0.01,0) [-40.96|40.95] "m" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 439 TRACK_C_3: 8 XXX
+ SG_ COUNTER : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ LONG_DIST_C : 14|15@0+ (0.01,0) [0|327.67] "m" XXX
+ SG_ ANGLE_C : 31|8@0- (0.6,0) [-76.8|76.2] "deg" XXX
+ SG_ FLAGS_C : 39|8@0+ (1,0) [0|255] "" XXX
+ SG_ FLAGS2_C : 47|2@0+ (1,0) [0|3] "" XXX
+ SG_ LAT_DIST_C : 44|13@0- (0.01,0) [-40.96|40.95] "m" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 440 TRACK_C_4: 8 XXX
+ SG_ COUNTER : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ LONG_DIST_C : 14|15@0+ (0.01,0) [0|327.67] "m" XXX
+ SG_ ANGLE_C : 31|8@0- (0.6,0) [-76.8|76.2] "deg" XXX
+ SG_ FLAGS_C : 39|8@0+ (1,0) [0|255] "" XXX
+ SG_ FLAGS2_C : 47|2@0+ (1,0) [0|3] "" XXX
+ SG_ LAT_DIST_C : 44|13@0- (0.01,0) [-40.96|40.95] "m" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 441 TRACK_C_5: 8 XXX
+ SG_ COUNTER : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ LONG_DIST_C : 14|15@0+ (0.01,0) [0|327.67] "m" XXX
+ SG_ ANGLE_C : 31|8@0- (0.6,0) [-76.8|76.2] "deg" XXX
+ SG_ FLAGS_C : 39|8@0+ (1,0) [0|255] "" XXX
+ SG_ FLAGS2_C : 47|2@0+ (1,0) [0|3] "" XXX
+ SG_ LAT_DIST_C : 44|13@0- (0.01,0) [-40.96|40.95] "m" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 442 TRACK_C_6: 8 XXX
+ SG_ COUNTER : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ LONG_DIST_C : 14|15@0+ (0.01,0) [0|327.67] "m" XXX
+ SG_ ANGLE_C : 31|8@0- (0.6,0) [-76.8|76.2] "deg" XXX
+ SG_ FLAGS_C : 39|8@0+ (1,0) [0|255] "" XXX
+ SG_ FLAGS2_C : 47|2@0+ (1,0) [0|3] "" XXX
+ SG_ LAT_DIST_C : 44|13@0- (0.01,0) [-40.96|40.95] "m" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 443 TRACK_C_7: 8 XXX
+ SG_ COUNTER : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ LONG_DIST_C : 14|15@0+ (0.01,0) [0|327.67] "m" XXX
+ SG_ ANGLE_C : 31|8@0- (0.6,0) [-76.8|76.2] "deg" XXX
+ SG_ FLAGS_C : 39|8@0+ (1,0) [0|255] "" XXX
+ SG_ FLAGS2_C : 47|2@0+ (1,0) [0|3] "" XXX
+ SG_ LAT_DIST_C : 44|13@0- (0.01,0) [-40.96|40.95] "m" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 416 RADAR_INFO: 7 XXX
+ SG_ COUNTER : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ ROAD_RADIUS : 15|16@0- (1,0) [-32768|32767] "m" XXX
+ SG_ CYCLE_COUNTER : 28|13@0+ (1,0) [0|8191] "" XXX
+ SG_ STATE : 47|8@0+ (1,0) [0|255] "" XXX
+ SG_ CHECKSUM : 55|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 417 RADAR_CALIB: 8 XXX
+ SG_ COUNTER : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ CALIB_1 : 15|8@0- (1,0) [-128|127] "" XXX
+ SG_ CALIB_2 : 23|8@0- (1,0) [-128|127] "" XXX
+ SG_ CALIB_3 : 31|8@0+ (1,0) [0|255] "" XXX
+ SG_ CALIB_4 : 55|8@0+ (1,0) [0|255] "" XXX
+ SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+
+CM_ "PROVISIONAL. Mensajes del radar TSS2 (Denso 88210) que no estan en opendbc, descifrados por correlacion con 45 min de grabaciones de 11 Corolla europeos (commaCarSegments). Ver LEEME.md.";
+CM_ BO_ 436 "Tercer mensaje de las pistas 0-7 (0x1B4-0x1BB): mismo contador que TRACK_A_k. Posicion parecida a la de TRACK_A pero no identica (otro punto del objeto?).";
+CM_ SG_ 436 LONG_DIST_C "Casi igual a LONG_DIST de TRACK_A (mediana 3 cm de diferencia).";
+CM_ SG_ 436 LAT_DIST_C "Como LAT_DIST de TRACK_A (r=0,994, positivo = derecha) pero +-0,4 m distinto y de media 0,23 m mas cerca del eje.";
+CM_ SG_ 436 ANGLE_C "Probable angulo del objeto (r=0,86-0,91 con atan(lat/dist)); escala aproximada 0,55-0,66 grados.";
+CM_ SG_ 436 FLAGS_C "Indicadores sin descifrar: bits 0-2 y 3-5 parecen dos campos de 3 bits; mas activos con el coche parado.";
+CM_ SG_ 416 ROAD_RADIUS "Probable radio de curva de la carretera estimado por el radar, signo contrario a la guinada (r=0,57 en curvatura). 32767 (7FFF) = sin estimacion; +-12700 = recta.";
+CM_ SG_ 416 CYCLE_COUNTER "Contador de ciclos: sube 1 en cada ciclo de 50 ms y da la vuelta en 8192.";
+CM_ BO_ 417 "0x1A1: fijo durante un trayecto, distinto en cada coche y cambia poco entre trayectos: probable autocalibracion del eje. CALIB_1 por coche entre -29 y +8, centrado cerca de 0.";
+CM_ BO_ 437 "Igual que TRACK_C_0.";
+CM_ BO_ 438 "Igual que TRACK_C_0.";
+CM_ BO_ 439 "Igual que TRACK_C_0.";
+CM_ BO_ 440 "Igual que TRACK_C_0.";
+CM_ BO_ 441 "Igual que TRACK_C_0.";
+CM_ BO_ 442 "Igual que TRACK_C_0.";
+CM_ BO_ 443 "Igual que TRACK_C_0.";

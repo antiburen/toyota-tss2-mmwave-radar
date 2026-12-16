@@ -1,0 +1,4 @@
+## Componentes que descarga ESP-IDF al compilar (registro de Espressif)
+dependencies:
+  idf: ">=5.5"
+  espressif/mdns: "^1.8"

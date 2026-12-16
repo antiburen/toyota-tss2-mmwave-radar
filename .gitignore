@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# KiCad: estado de la ventana, copias de seguridad y bloqueos
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+_autosave-*
+
+# Freerouting (64 MB): se descarga con el comando de placa/DISENO.md y del README
+placa/herramientas/*.jar
+
+# Configuración local de Claude Code (permisos de esta máquina)
+.claude/settings.local.json
+
+# PDF de manuales de taller (tienen copyright): no se suben
+*.pdf

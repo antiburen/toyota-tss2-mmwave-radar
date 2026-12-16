@@ -1,0 +1,620 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-03T22:41:29",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "radar_portadora_ruteada.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectángulo en Edge.Cuts",
+                    "pos": {
+                        "x": 50.0,
+                        "y": 50.0
+                    },
+                    "uuid": "6a1bc803-6353-409d-b390-463bffaa5b65"
+                },
+                {
+                    "description": "Polígono de J1 en F.Silkscreen",
+                    "pos": {
+                        "x": 50.58,
+                        "y": 116.0
+                    },
+                    "uuid": "36ba361b-83ee-4977-be61-62c975c50d5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectángulo en Edge.Cuts",
+                    "pos": {
+                        "x": 50.0,
+                        "y": 50.0
+                    },
+                    "uuid": "6a1bc803-6353-409d-b390-463bffaa5b65"
+                },
+                {
+                    "description": "Polígono de J8 en F.Silkscreen",
+                    "pos": {
+                        "x": 116.0,
+                        "y": 144.62
+                    },
+                    "uuid": "f50087b9-2c14-412d-8a5f-27c912a1de2d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "La configuración actual no incluye la biblioteca de huellas 'radar'",
+            "items": [
+                {
+                    "description": "Huella F2",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 97.0
+                    },
+                    "uuid": "20316b14-464c-4c1f-bd4e-83700287e0c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "La configuración actual no incluye la biblioteca de huellas 'radar'",
+            "items": [
+                {
+                    "description": "Huella F1",
+                    "pos": {
+                        "x": 65.3,
+                        "y": 127.0
+                    },
+                    "uuid": "c61167d4-dd24-4135-af1b-0ed0c581590e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 57.73,
+                        "y": 50.25
+                    },
+                    "uuid": "75b258ca-1e77-4172-942b-393849200cb1"
+                },
+                {
+                    "description": "Segmento de J3 en F.Silkscreen",
+                    "pos": {
+                        "x": 80.53,
+                        "y": 52.845
+                    },
+                    "uuid": "dad34664-5b1d-4e5d-a60c-e87a2dc48a19"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 57.73,
+                        "y": 50.25
+                    },
+                    "uuid": "75b258ca-1e77-4172-942b-393849200cb1"
+                },
+                {
+                    "description": "Segmento de J3 en F.Silkscreen",
+                    "pos": {
+                        "x": 81.86,
+                        "y": 50.245
+                    },
+                    "uuid": "e61bfd63-26f9-4d12-98fe-7abaf6e04c0f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 57.73,
+                        "y": 50.25
+                    },
+                    "uuid": "75b258ca-1e77-4172-942b-393849200cb1"
+                },
+                {
+                    "description": "Segmento de J3 en F.Silkscreen",
+                    "pos": {
+                        "x": 83.19,
+                        "y": 50.245
+                    },
+                    "uuid": "f933c52f-a5ba-40a1-b58d-588bdde5a539"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de J3 en F.Silkscreen",
+                    "pos": {
+                        "x": 83.19,
+                        "y": 52.845
+                    },
+                    "uuid": "1772cb10-1f04-4eed-813e-bad07a407ee7"
+                },
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 57.73,
+                        "y": 50.25
+                    },
+                    "uuid": "75b258ca-1e77-4172-942b-393849200cb1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de J3 en F.Silkscreen",
+                    "pos": {
+                        "x": 80.53,
+                        "y": 91.005
+                    },
+                    "uuid": "1d26de95-2160-425b-90bb-8b2752239168"
+                },
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 57.73,
+                        "y": 50.25
+                    },
+                    "uuid": "75b258ca-1e77-4172-942b-393849200cb1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 57.73,
+                        "y": 50.25
+                    },
+                    "uuid": "75b258ca-1e77-4172-942b-393849200cb1"
+                },
+                {
+                    "description": "Segmento de J2 en F.Silkscreen",
+                    "pos": {
+                        "x": 57.67,
+                        "y": 52.845
+                    },
+                    "uuid": "ebdc57ee-fafd-4b9e-b673-aae4c3a26ea0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 57.73,
+                        "y": 50.25
+                    },
+                    "uuid": "75b258ca-1e77-4172-942b-393849200cb1"
+                },
+                {
+                    "description": "Segmento de J2 en F.Silkscreen",
+                    "pos": {
+                        "x": 57.67,
+                        "y": 52.845
+                    },
+                    "uuid": "ddd63324-0075-463f-ac67-9aef9573b29d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 57.73,
+                        "y": 50.25
+                    },
+                    "uuid": "75b258ca-1e77-4172-942b-393849200cb1"
+                },
+                {
+                    "description": "Segmento de J2 en F.Silkscreen",
+                    "pos": {
+                        "x": 57.67,
+                        "y": 91.005
+                    },
+                    "uuid": "f34ccca0-d615-4a18-a9b2-a0004382250c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 57.73,
+                        "y": 50.25
+                    },
+                    "uuid": "75b258ca-1e77-4172-942b-393849200cb1"
+                },
+                {
+                    "description": "Segmento de J2 en F.Silkscreen",
+                    "pos": {
+                        "x": 60.33,
+                        "y": 50.245
+                    },
+                    "uuid": "856d5246-e9a7-432b-bd90-739ab17bbd4f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de J2 en F.Silkscreen",
+                    "pos": {
+                        "x": 59.0,
+                        "y": 50.245
+                    },
+                    "uuid": "4e8f6e0e-fa43-48b6-bcd5-055c4c27ef33"
+                },
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 57.73,
+                        "y": 50.25
+                    },
+                    "uuid": "75b258ca-1e77-4172-942b-393849200cb1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                },
+                {
+                    "description": "Segmento de J7 en F.Silkscreen",
+                    "pos": {
+                        "x": 128.7,
+                        "y": 106.67
+                    },
+                    "uuid": "577171cf-604e-4394-8ad1-72153162d7f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                },
+                {
+                    "description": "Segmento de J7 en F.Silkscreen",
+                    "pos": {
+                        "x": 130.03,
+                        "y": 106.67
+                    },
+                    "uuid": "a0dba5f8-7122-404f-bfdd-572d6336eabb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                },
+                {
+                    "description": "Segmento de J6 en F.Silkscreen",
+                    "pos": {
+                        "x": 116.0,
+                        "y": 106.67
+                    },
+                    "uuid": "c9c1cb3b-aed5-4ce8-8dea-ad8248f0a5ec"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                },
+                {
+                    "description": "Segmento de J6 en F.Silkscreen",
+                    "pos": {
+                        "x": 117.33,
+                        "y": 106.67
+                    },
+                    "uuid": "4dd5b777-3794-4d79-ba7a-b74db5459d85"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                },
+                {
+                    "description": "Segmento de J7 en F.Silkscreen",
+                    "pos": {
+                        "x": 127.37,
+                        "y": 109.27
+                    },
+                    "uuid": "e7dc0256-7f3e-4120-824e-3c37ba626d4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                },
+                {
+                    "description": "Segmento de J7 en F.Silkscreen",
+                    "pos": {
+                        "x": 130.03,
+                        "y": 109.27
+                    },
+                    "uuid": "c39625dc-ccb3-4409-9c17-d5bc63b8fe1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de J7 en F.Silkscreen",
+                    "pos": {
+                        "x": 127.37,
+                        "y": 127.11
+                    },
+                    "uuid": "08580f9b-f445-45a5-9720-7a2582658fcf"
+                },
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                },
+                {
+                    "description": "Segmento de J7 en F.Silkscreen",
+                    "pos": {
+                        "x": 127.37,
+                        "y": 109.27
+                    },
+                    "uuid": "f1df1948-379c-4e71-96b3-84003caaa2b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                },
+                {
+                    "description": "Segmento de J6 en F.Silkscreen",
+                    "pos": {
+                        "x": 114.67,
+                        "y": 109.27
+                    },
+                    "uuid": "5bb25b23-f8d6-45dc-a7d7-d2034d2ab9bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                },
+                {
+                    "description": "Segmento de J6 en F.Silkscreen",
+                    "pos": {
+                        "x": 117.33,
+                        "y": 109.27
+                    },
+                    "uuid": "fef664f5-cfce-4d92-8c1b-de25391cb697"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                },
+                {
+                    "description": "Segmento de J6 en F.Silkscreen",
+                    "pos": {
+                        "x": 114.67,
+                        "y": 127.11
+                    },
+                    "uuid": "7fb90beb-f782-46d3-8300-a587d0d0ff98"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectángulo en F.Silkscreen",
+                    "pos": {
+                        "x": 114.73,
+                        "y": 106.729999
+                    },
+                    "uuid": "181aae34-ed87-455e-93e2-b58fa9fcc4ef"
+                },
+                {
+                    "description": "Segmento de J6 en F.Silkscreen",
+                    "pos": {
+                        "x": 114.67,
+                        "y": 109.27
+                    },
+                    "uuid": "65dea8d2-f446-4dd7-ba82-b4f5ba281a7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}

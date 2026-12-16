@@ -1,0 +1,14 @@
+﻿Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footprint,Type,LCSC #,Your Instructions / Notes
+1,C1,1,Samsung,CL31A106KBHNNNE,Capacitor 10uF 50V X5R 1206 (10uF 50V),C_1206_3216Metric,SMD,C13585,Equivalent OK
+2,"C10,C3,C4,C5,C6,C7,C9",7,YAGEO,CC0805KRX7R9BB104,Capacitor 100nF 50V X7R 0805 (100nF),C_0805_2012Metric,SMD,C49678,Equivalent OK
+3,C2,1,Samsung,CL31A226KAHNNNE,Capacitor 22uF 25V X5R 1206 (22uF 25V),C_1206_3216Metric,SMD,C12891,Equivalent OK
+4,D1,1,hongjiacheng,SS54B,Schottky diode 5A 40V SMB (SS54B),D_SMB,SMD,C18199181,Equivalent OK
+5,D2,1,hongjiacheng,SMBJ15A,TVS diode 600W 15V unidirectional SMB (SMBJ15A),D_SMB,SMD,C19077569,Equivalent OK
+6,D3,1,Changjing,B5819W SL,Schottky diode 1A 40V SOD-123 (B5819W),D_SOD-123,SMD,C8598,Equivalent OK
+7,LED1,1,Hubei KENTO,KT-0805G,LED green 0805 (verde),LED_0805_2012Metric,SMD,C2297,Equivalent OK
+8,"R1,R7",2,UNI-ROYAL,0805W8F1001T5E,Resistor 1k 1% 0805 (1k),R_0805_2012Metric,SMD,C17513,Equivalent OK
+9,R2,1,UNI-ROYAL,0805W8F1003T5E,Resistor 100k 1% 0805 (100k),R_0805_2012Metric,SMD,C149504,Equivalent OK
+10,R3,1,UNI-ROYAL,0805W8F2202T5E,Resistor 22k 1% 0805 (22k),R_0805_2012Metric,SMD,C17560,Equivalent OK
+11,"R4,R5,R6",3,UNI-ROYAL,0805W8F1200T5E,Resistor 120R 1% 0805 (120),R_0805_2012Metric,SMD,C17437,Equivalent OK
+12,R8,1,UNI-ROYAL,0805W8F1002T5E,Resistor 10k 1% 0805 (10k),R_0805_2012Metric,SMD,C17414,Equivalent OK
+13,"U2,U3",2,NXP,TJA1051T/3/1J,"CAN transceiver with VIO pin, SOIC-8 (TJA1051T/3)",SOIC-8_3.9x4.9mm_P1.27mm,SMD,C38695,"No substitute (MCP2562-E/SN also OK, same pinout)"

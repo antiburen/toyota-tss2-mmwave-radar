@@ -1,0 +1,96 @@
+#!/bin/bash
+# Cambia el wifi de la Raspberry entre cliente (el wifi de casa) y hotspot propio ("RADAR").
+#   sudo radar-wifi estado            qué está usando ahora
+#   sudo radar-wifi hotspot           crear la red RADAR (http://10.42.0.1:8080)
+#   sudo radar-wifi cliente           volver al wifi conocido
+#   sudo radar-wifi probar [s]        hotspot durante s segundos (120) y vuelta al wifi conocido
+#   radar-wifi auto [s]               (lo usa el arranque) si en s segundos (45) no hay wifi conocido, hotspot
+# Los cambios se hacen desenganchados de la sesión: si estás por SSH se cortará la conexión, pero el cambio
+# se completa igual. Registro en /var/log/radar-wifi.log
+CON=radar-hotspot
+LOG=/var/log/radar-wifi.log
+
+cliente_conectado() {
+    nmcli -t -f TYPE,STATE device | grep -q "^wifi:connected$" &&
+        ! nmcli -t -f NAME connection show --active | grep -qx "$CON"
+}
+
+volver_a_cliente() {
+    # Reintenta los wifis conocidos (autoconnect) uno a uno; nunca "nmcli device connect", que puede
+    # elegir el propio hotspot. El primer intento tras el modo hotspot a veces falla al negociar la clave.
+    nmcli connection down "$CON" 2>/dev/null
+    mapfile -t conocidas < <(nmcli -t -f NAME,TYPE,AUTOCONNECT connection show |
+        awk -F: -v ap="$CON" '$2 == "802-11-wireless" && $3 == "yes" && $1 != ap {print $1}')
+    for intento in 1 2 3 4 5; do
+        nmcli device wifi rescan 2>/dev/null
+        sleep 5
+        for c in "${conocidas[@]}"; do
+            if nmcli connection up "$c"; then
+                echo "Conectado a '$c' (intento $intento)"
+                return 0
+            fi
+        done
+        echo "Intento $intento sin éxito"
+    done
+    echo "No se pudo volver a ningún wifi conocido; NetworkManager lo seguirá intentando solo"
+    return 1
+}
+
+diagnostico_on() {   # más detalle de wpa_supplicant en el registro del sistema mientras dura el hotspot
+    busctl set-property fi.w1.wpa_supplicant1 /fi/w1/wpa_supplicant1 fi.w1.wpa_supplicant1 DebugLevel s debug 2>/dev/null
+}
+
+diagnostico_off() {
+    busctl set-property fi.w1.wpa_supplicant1 /fi/w1/wpa_supplicant1 fi.w1.wpa_supplicant1 DebugLevel s info 2>/dev/null
+}
+
+vigilar_estaciones() {  # cada 10 s, qué dispositivos están conectados al hotspot
+    local hasta=$(( $(date +%s) + $1 ))
+    /usr/sbin/iw dev wlan0 info 2>&1 | grep -E "type|channel|ssid"
+    while [ "$(date +%s)" -lt "$hasta" ]; do
+        sleep 10
+        echo "$(date +%T) estaciones: $(/usr/sbin/iw dev wlan0 station dump 2>&1 | grep -c '^Station')"
+        /usr/sbin/iw dev wlan0 station dump 2>&1 | grep -E "^Station|signal:|authorized|associated"
+    done
+}
+
+desenganchar() {  # vuelve a lanzar este script en segundo plano, sin terminal
+    echo "Cambiando el wifi ($*). Si estás por SSH se cortará; registro en $LOG"
+    setsid nohup "$0" "$@" >> "$LOG" 2>&1 < /dev/null &
+    exit 0
+}
+
+case "${1:-estado}" in
+    estado)
+        nmcli -t -f DEVICE,STATE,CONNECTION device | grep "^wlan0"
+        ip -4 -br addr show wlan0
+        ;;
+    hotspot) desenganchar _hotspot ;;
+    cliente) desenganchar _cliente ;;
+    probar) desenganchar _probar "${2:-120}" ;;
+    _hotspot) date; nmcli connection up "$CON" ;;
+    _cliente) date; volver_a_cliente ;;
+    _probar)
+        date; echo "Hotspot durante $2 s"
+        diagnostico_on
+        nmcli connection up "$CON" && vigilar_estaciones "$2"
+        diagnostico_off
+        volver_a_cliente
+        ;;
+    auto)
+        espera="${2:-45}"
+        for _ in $(seq "$espera"); do
+            if cliente_conectado; then
+                echo "Conectado a un wifi conocido: no hace falta el hotspot"
+                exit 0
+            fi
+            sleep 1
+        done
+        echo "Sin wifi conocido en $espera s: activo el hotspot $CON"
+        nmcli connection up "$CON"
+        ;;
+    *)
+        echo "uso: radar-wifi estado | hotspot | cliente | probar [segundos] | auto [segundos]"
+        exit 1
+        ;;
+esac

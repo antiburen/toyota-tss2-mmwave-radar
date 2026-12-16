@@ -1,0 +1,16 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Lo que se copia a la Raspberry tiene que llevar finales de línea de Linux aunque se saque en Windows
+*.sh text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.dbc text eol=lf
+radar_toyota/radar-wifi text eol=lf
+
+# Binarios
+*.gz binary
+*.pdf binary
+*.png binary
+*.jar binary
+*.bin binary

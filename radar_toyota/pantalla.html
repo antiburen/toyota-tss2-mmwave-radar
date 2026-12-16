@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar en banco</title>
+<style>
+  :root {
+    --fondo: #010805;
+    --panel: #04130b;
+    --borde: #0e3a20;
+    --rejilla: #0f4a26;
+    --rejilla-tenue: #082c17;
+    --fosforo: #3dff86;
+    --fosforo-tenue: #1d9c50;
+    --texto: #b9f5cf;
+    --texto-tenue: #5f9f78;
+    --ambar: #ffc247;
+    --rojo: #ff5a4f;
+    --cian: #57e3ff;
+    --violeta: #c48bff;
+    --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--texto); font-family: var(--mono); }
+  body { display: flex; flex-direction: column; }
+  header {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px 16px; border-bottom: 1px solid var(--borde); background: var(--panel);
+  }
+  header h1 { font-size: 15px; letter-spacing: .18em; margin: 0; color: var(--fosforo); font-weight: 600; }
+  .chip { font-size: 12px; padding: 3px 9px; border: 1px solid var(--borde); border-radius: 3px; color: var(--texto-tenue); }
+  .chip b { color: var(--texto); font-weight: 600; }
+  .chip.ok { border-color: var(--fosforo-tenue); color: var(--fosforo); }
+  .chip.aviso { border-color: var(--ambar); color: var(--ambar); }
+  .chip.mal { border-color: var(--rojo); color: var(--rojo); }
+  main { flex: 1; display: flex; min-height: 0; }
+  #lienzo-caja { flex: 1; min-width: 0; position: relative; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  aside {
+    width: 370px; flex-shrink: 0; border-left: 1px solid var(--borde); background: var(--panel);
+    padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px;
+  }
+  .grupo h2 { font-size: 11px; letter-spacing: .14em; color: var(--texto-tenue); margin: 0 0 7px; font-weight: 500; }
+  .botones { display: flex; gap: 6px; flex-wrap: wrap; }
+  button {
+    font: inherit; font-size: 12px; color: var(--texto); background: transparent; cursor: pointer;
+    border: 1px solid var(--borde); border-radius: 3px; padding: 5px 10px;
+  }
+  button:hover { border-color: var(--fosforo-tenue); }
+  button.activo { border-color: var(--fosforo); color: var(--fosforo); background: rgba(61, 255, 134, .08); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  th { text-align: right; color: var(--texto-tenue); font-weight: 500; padding: 3px 3px; border-bottom: 1px solid var(--borde); }
+  td { text-align: right; padding: 3px 3px; border-bottom: 1px solid var(--rejilla-tenue); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  .vacio { color: var(--texto-tenue); font-size: 12px; }
+  .nota { color: var(--texto-tenue); font-size: 11px; line-height: 1.5; margin: 0; }
+  ul.nota { padding-left: 14px; }
+  ul.nota li { margin-bottom: 3px; }
+  ul.nota b { font-weight: 600; }
+  .muestra { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: -1px; }
+  .muestra.relleno { background: var(--fosforo); }
+  .muestra.hueco { border: 2px solid var(--fosforo); }
+  .c-verde { color: var(--fosforo); } .c-ambar { color: var(--ambar); } .c-cian { color: var(--cian); } .c-violeta { color: var(--violeta); }
+  @media (max-width: 760px) {
+    main { flex-direction: column; }
+    #lienzo-caja { flex: none; height: 72vh; min-height: 320px; }
+    aside { width: auto; border-left: 0; border-top: 1px solid var(--borde); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>RADAR</h1>
+  <span id="chip-estado" class="chip mal">sin señal</span>
+  <span class="chip">pistas <b id="n-pistas">0</b></span>
+  <span class="chip">fuera de escala <b id="n-fuera">0</b></span>
+  <span class="chip">vel. emulada <b id="vel-emu">–</b></span>
+  <span id="chip-bateria" class="chip" hidden>batería <b id="bateria">–</b></span>
+</header>
+<main>
+  <div id="lienzo-caja"><canvas id="lienzo"></canvas></div>
+  <aside>
+    <div class="grupo">
+      <h2>ALCANCE</h2>
+      <div class="botones" id="b-alcance"></div>
+    </div>
+    <div class="grupo">
+      <h2>APERTURA DIBUJADA</h2>
+      <div class="botones" id="b-apertura"></div>
+    </div>
+    <div class="grupo">
+      <h2>VISTA</h2>
+      <div class="botones">
+        <button id="t-etiquetas">Etiquetas</button>
+        <button id="t-estelas">Estelas</button>
+        <button id="t-barrido">Barrido</button>
+      </div>
+    </div>
+    <div class="grupo">
+      <h2>FUERA DE SU CARRIL (NO VÁLIDAS)</h2>
+      <div class="botones" id="b-novalidas"></div>
+    </div>
+    <div class="grupo">
+      <h2>VELOCIDAD QUE SE LE DICE AL RADAR</h2>
+      <div class="botones" id="b-velocidad"></div>
+    </div>
+    <div class="grupo">
+      <h2>PISTAS</h2>
+      <table>
+        <thead><tr><th>#</th><th>dist.</th><th>ángulo</th><th>delante</th><th>lateral</th><th>v. rel.</th><th>v. real</th><th>punt.</th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+      <p class="vacio" id="tabla-vacia">Sin pistas.</p>
+    </div>
+    <div class="grupo">
+      <h2>LEYENDA</h2>
+      <ul class="nota">
+        <li><span class="muestra relleno"></span> Punto relleno: pista válida, en su carril (±1,5 m del eje).</li>
+        <li><span class="muestra hueco"></span> Círculo hueco (○ en la tabla): no válida, fuera de su carril, aunque sea
+          una persona o un coche. «Fuera de su carril» elige cuáles enseñar: ninguna, las que se mueven a más de esa
+          velocidad o todas (las quietas incluyen matorrales y rebotes).</li>
+        <li><b class="c-verde">Verde</b> quieto · <b class="c-ambar">ámbar</b> se acerca · <b class="c-cian">cian</b>
+          se aleja · <b class="c-violeta">violeta</b> cruza (se mueve de lado). La rayita marca hacia dónde se mueve.</li>
+        <li>Punto que se desvanece: pista que acaba de desaparecer (1 s).</li>
+        <li>«v. rel.»: velocidad hacia o desde el radar, la que mide el radar (+ = se aleja). «v. real»: calculada por
+          cómo se desplaza la pista (tarda 1–2 s en salir).</li>
+        <li>Distancia y ángulo calculados de «delante» y «lateral» (I = izquierda, D = derecha).</li>
+        <li>El barrido es decorativo: las pistas se actualizan 20 veces por segundo.</li>
+        <li>«batería» (solo con la placa del ESP32): tensión de la batería de 12 V; en rojo por debajo de 11,5 V.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+<script>
+(() => {
+  const ALCANCES = [5, 10, 20, 40, 80];
+  const APERTURAS = [30, 45, 60];
+  const VELOCIDADES = [0, 5, 10, 30];
+  const NO_VALIDAS = [-1, 1.5, 0.8, 0.3, 0];   // m/s mínimos para enseñar una no válida; -1 = ninguna, 0 = todas
+  const BATERIA_BAJA = 11.5;                   // V: por debajo, el chip de la batería sale en rojo
+  const css = getComputedStyle(document.documentElement);
+  const C = name => css.getPropertyValue(name).trim();
+
+  let cfg = { alcance: 10, apertura: 45, etiquetas: true, estelas: true, barrido: true, minV: 0.8 };
+  try { Object.assign(cfg, JSON.parse(localStorage.getItem("radar-cfg") || "{}")); } catch (e) {}
+  const guardar = () => { try { localStorage.setItem("radar-cfg", JSON.stringify(cfg)); } catch (e) {} };
+
+  // --- controles ---
+  function grupoBotones(id, valores, clave, texto) {
+    const caja = document.getElementById(id);
+    valores.forEach(v => {
+      const b = document.createElement("button");
+      b.textContent = texto(v);
+      b.onclick = () => { cfg[clave] = v; guardar(); marcar(); };
+      b.dataset.v = v;
+      caja.appendChild(b);
+    });
+  }
+  grupoBotones("b-alcance", ALCANCES, "alcance", v => v + " m");
+  grupoBotones("b-apertura", APERTURAS, "apertura", v => "±" + v + "°");
+  grupoBotones("b-novalidas", NO_VALIDAS, "minV", v => v < 0 ? "Ninguna" : v === 0 ? "Todas" : "> " + v + " m/s");
+  // Lo que se mueve: la mayor de la velocidad radial (la que mide el radar) y la real (la del desplazamiento)
+  const mov = p => Math.max(Math.abs(p.v), p.vm || 0);
+  const visible = p => p.ok !== false || (cfg.minV >= 0 && mov(p) >= cfg.minV);
+  const cajaVel = document.getElementById("b-velocidad");
+  VELOCIDADES.forEach(v => {
+    const b = document.createElement("button");
+    b.textContent = v + " km/h";
+    b.dataset.v = v;
+    b.onclick = () => fetch("/velocidad?v=" + v).catch(() => {});
+    cajaVel.appendChild(b);
+  });
+  ["etiquetas", "estelas", "barrido"].forEach(k => {
+    document.getElementById("t-" + k).onclick = () => { cfg[k] = !cfg[k]; guardar(); marcar(); };
+  });
+  function marcar() {
+    document.querySelectorAll("#b-alcance button").forEach(b => b.classList.toggle("activo", +b.dataset.v === cfg.alcance));
+    document.querySelectorAll("#b-apertura button").forEach(b => b.classList.toggle("activo", +b.dataset.v === cfg.apertura));
+    document.querySelectorAll("#b-novalidas button").forEach(b => b.classList.toggle("activo", +b.dataset.v === cfg.minV));
+    ["etiquetas", "estelas", "barrido"].forEach(k => document.getElementById("t-" + k).classList.toggle("activo", cfg[k]));
+  }
+  marcar();
+
+  // --- velocidad real por desplazamiento ---
+  // El radar solo mide la velocidad radial (Doppler): quien cruza de lado justo delante da v ≈ 0 aunque ande a
+  // 1,6 m/s (prueba de campo 2026-11-06). La real sale de cómo se desplaza la pista: regresión lineal (mínimos
+  // cuadrados) de x(t) e y(t) sobre su historial. No vale la diferencia entre el primer y el último punto: los ecos
+  // quietos bailan 0,05–0,8 m (más a 70 m). Y como ese baile va y viene en ~1 s, con 1,5 s de ventana muchos ecos
+  // quietos parecían moverse (en la grabación de las 12:34, el 25 % de las muestras a 0,5 m/s o más): por eso se usan
+  // los 3 s del historial y solo se acepta si el ajuste explica casi toda la dispersión (R²) y el desplazamiento
+  // supera el ruido de ángulo (crece con la distancia). Así se queda en ~1 %, y la persona que cruzaba sale a 1,6 m/s.
+  const HISTORIAL_S = 3;         // segundos de historial por pista (también es lo que dura la estela)
+  const MIN_PUNTOS = 8, MIN_MARGEN_S = 0.6;
+  const MIN_R2 = 0.9;            // parte de la dispersión que tiene que explicar un movimiento uniforme
+  const MIN_DESPL = 0.03;        // desplazamiento mínimo en el historial, en proporción a la distancia (~1,7°)
+  function velocidadReal(h, r) {
+    const n = h.length;
+    if (n < MIN_PUNTOS || h[n - 1].t - h[0].t < MIN_MARGEN_S) return [0, 0];   // aún no se sabe
+    let tm = 0, xm = 0, ym = 0;
+    for (const q of h) { tm += q.t; xm += q.x; ym += q.y; }
+    tm /= n; xm /= n; ym /= n;
+    let stt = 0, stx = 0, sty = 0, sxy = 0;
+    for (const q of h) {
+      const dt = q.t - tm, dx = q.x - xm, dy = q.y - ym;
+      stt += dt * dt; stx += dt * dx; sty += dt * dy; sxy += dx * dx + dy * dy;
+    }
+    const vx = stx / stt, vy = sty / stt, v2 = vx * vx + vy * vy;
+    if (!(sxy > 0) || v2 * stt / sxy < MIN_R2) return [0, 0];                     // va y viene: ruido
+    if (Math.sqrt(v2) * (h[n - 1].t - h[0].t) < MIN_DESPL * r) return [0, 0];    // no sale del ruido de ángulo
+    return [vx, vy];
+  }
+
+  // --- datos en vivo ---
+  let datos = null, tDatos = 0;
+  const historial = new Map();   // índice -> [{x, y, t (s, hora del radar), tl (ms, hora local)}] de TODAS las pistas
+  const fantasmas = new Map();   // índice -> {pista, t}: pistas que acaban de desaparecer
+  const fuente = new EventSource("/datos");
+  fuente.onmessage = e => {
+    const d = JSON.parse(e.data);
+    const ahora = performance.now();
+    const t = typeof d.t === "number" ? d.t : ahora / 1000;
+    const vistos = new Set();
+    for (const p of d.pistas) {    // todas, antes de filtrar: el filtro usa la velocidad real
+      vistos.add(p.i);
+      let h = historial.get(p.i);
+      const ult = h && h[h.length - 1];
+      if (!h || p.n || (ult && Math.hypot(ult.x - p.x, ult.y - p.y) > 1.5)) { h = []; historial.set(p.i, h); }
+      h.push({ x: p.x, y: p.y, t, tl: ahora });
+      while (h.length && t - h[0].t > HISTORIAL_S) h.shift();
+      [p.vx, p.vy] = velocidadReal(h, p.r);
+      p.vm = Math.hypot(p.vx, p.vy);
+    }
+    for (const i of [...historial.keys()]) if (!vistos.has(i)) historial.delete(i);
+    d.pistas = d.pistas.filter(visible);
+    const visibles = new Set(d.pistas.map(p => p.i));
+    if (datos) for (const p of datos.pistas) if (!visibles.has(p.i)) fantasmas.set(p.i, { pista: p, t: ahora });
+    for (const i of visibles) fantasmas.delete(i);
+    datos = d; tDatos = ahora;
+    actualizarPanel();
+  };
+
+  const fmtAng = a => Math.abs(a).toFixed(0) + "°" + (a > 0.5 ? " I" : a < -0.5 ? " D" : "");
+  const fmtLat = y => Math.abs(y).toFixed(2) + (y > 0.02 ? " I" : y < -0.02 ? " D" : "");
+  const fmtVel = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1);
+
+  function actualizarPanel() {
+    const chip = document.getElementById("chip-estado");
+    const vivo = datos && datos.vivo;
+    chip.textContent = !vivo ? "sin señal del radar" : "radar: " + datos.estado;
+    chip.className = "chip " + (!vivo ? "mal" : datos.estado === "OK" ? "ok" : datos.estado === "FALLO" ? "mal" : "aviso");
+    document.getElementById("n-pistas").textContent = datos ? datos.pistas.length : 0;
+    document.getElementById("n-fuera").textContent = datos ? datos.pistas.filter(p => p.r > cfg.alcance).length : 0;
+    document.getElementById("vel-emu").textContent = datos ? datos.velocidad + " km/h" : "–";
+    // Batería: solo la manda el ESP32 (la Raspberry no tiene con qué medirla), así que el chip es opcional.
+    const bat = datos && typeof datos.bateria === "number" ? datos.bateria : null;
+    const chipBat = document.getElementById("chip-bateria");
+    chipBat.hidden = bat === null;
+    if (bat !== null) {
+      const baja = bat < BATERIA_BAJA;
+      chipBat.firstChild.textContent = baja ? "batería baja " : "batería ";
+      document.getElementById("bateria").textContent = bat.toFixed(1) + " V";
+      chipBat.className = "chip " + (baja ? "mal" : "ok");
+    }
+    document.querySelectorAll("#b-velocidad button").forEach(b => b.classList.toggle("activo", datos && +b.dataset.v === datos.velocidad));
+    const filas = (datos ? [...datos.pistas] : []).sort((a, b) => a.r - b.r).map(p =>
+      `<tr><td>${p.i}</td><td>${p.r.toFixed(2)}</td><td>${fmtAng(p.ang)}</td><td>${p.x.toFixed(2)}</td>` +
+      `<td>${fmtLat(p.y)}</td><td>${fmtVel(p.v)}</td><td>${p.vm.toFixed(1)}</td><td>${p.ok === false ? "○" : p.p}</td></tr>`);
+    document.getElementById("tabla").innerHTML = filas.join("");
+    document.getElementById("tabla-vacia").style.display = filas.length ? "none" : "block";
+  }
+
+  // --- dibujo ---
+  const lienzo = document.getElementById("lienzo");
+  const ctx = lienzo.getContext("2d");
+  let W = 0, H = 0, dpr = 1;
+  new ResizeObserver(() => {
+    dpr = window.devicePixelRatio || 1;
+    W = lienzo.clientWidth; H = lienzo.clientHeight;
+    lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
+  }).observe(lienzo);
+
+  function geometria() {
+    const fov = cfg.apertura * Math.PI / 180;
+    const mB = 34, mT = 30, mL = 46;
+    const escala = Math.min((H - mB - mT) / cfg.alcance, (W / 2 - mL) / (cfg.alcance * Math.sin(fov)));
+    return { fov, escala, ox: W / 2, oy: H - mB };
+  }
+  // x: hacia delante (m), y: lateral (m, positivo = izquierda) -> píxeles
+  const aPantalla = (g, x, y) => [g.ox - y * g.escala, g.oy - x * g.escala];
+
+  function dibujar(tms) {
+    requestAnimationFrame(dibujar);
+    if (!W || !H) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = C("--fondo");
+    ctx.fillRect(0, 0, W, H);
+    const g = geometria();
+    const R = cfg.alcance * g.escala;
+    const a0 = -Math.PI / 2 - g.fov, a1 = -Math.PI / 2 + g.fov;
+
+    // sector
+    ctx.beginPath(); ctx.moveTo(g.ox, g.oy); ctx.arc(g.ox, g.oy, R, a0, a1); ctx.closePath();
+    ctx.fillStyle = "rgba(61, 255, 134, 0.025)"; ctx.fill();
+    ctx.strokeStyle = C("--rejilla"); ctx.lineWidth = 1; ctx.stroke();
+
+    // letra proporcional al tamaño del radar
+    const letra = Math.max(9, Math.min(12, R / 26));
+    const pequeno = R < 260;
+    ctx.font = letra + "px " + C("--mono"); ctx.textBaseline = "middle";
+
+    // anillos de distancia (etiqueta junto al borde izquierdo, por dentro)
+    const paso = cfg.alcance <= 5 ? 1 : cfg.alcance <= 10 ? 2 : cfg.alcance <= 20 ? 5 : 10;
+    const tEtq = a0 + 0.06;
+    for (let d = paso; d <= cfg.alcance + 1e-6; d += paso) {
+      ctx.beginPath(); ctx.arc(g.ox, g.oy, d * g.escala, a0, a1);
+      ctx.strokeStyle = d === cfg.alcance ? C("--rejilla") : C("--rejilla-tenue"); ctx.stroke();
+      ctx.fillStyle = C("--texto-tenue"); ctx.textAlign = "left";
+      ctx.fillText(d + " m", g.ox + Math.cos(tEtq) * d * g.escala + 3, g.oy + Math.sin(tEtq) * d * g.escala + letra);
+    }
+    // radios cada 15°
+    ctx.textAlign = "center";
+    for (let a = -cfg.apertura; a <= cfg.apertura + 1e-6; a += 15) {
+      const t = -Math.PI / 2 + a * Math.PI / 180;
+      ctx.beginPath(); ctx.moveTo(g.ox, g.oy); ctx.lineTo(g.ox + Math.cos(t) * R, g.oy + Math.sin(t) * R);
+      ctx.strokeStyle = a === 0 ? C("--rejilla") : C("--rejilla-tenue"); ctx.stroke();
+      ctx.fillStyle = C("--texto-tenue");
+      ctx.fillText(a === 0 ? "0°" : Math.abs(a) + "°" + (a < 0 ? " I" : " D"),
+        g.ox + Math.cos(t) * (R + letra + 6), g.oy + Math.sin(t) * (R + letra + 6));
+    }
+
+    // barrido (vaivén por el sector): solo decorativo, no cambia cómo se ven las pistas
+    if (cfg.barrido) {
+      const periodo = 2600;
+      const f = (tms % (2 * periodo)) / periodo;
+      const s = f < 1 ? f : 2 - f;                       // 0..1..0
+      const dir = f < 1 ? 1 : -1;
+      const angBarrido = -g.fov + s * 2 * g.fov;         // radianes desde el frente, positivo = derecha
+      const N = 28, estela = 0.22;
+      for (let k = N; k >= 0; k--) {
+        const aa = angBarrido - dir * estela * k / N;
+        const ab = angBarrido - dir * estela * (k + 1) / N;
+        if (Math.abs(aa) > g.fov || Math.abs(ab) > g.fov) continue;
+        ctx.beginPath(); ctx.moveTo(g.ox, g.oy);
+        ctx.arc(g.ox, g.oy, R, -Math.PI / 2 + Math.min(aa, ab), -Math.PI / 2 + Math.max(aa, ab));
+        ctx.closePath();
+        ctx.fillStyle = `rgba(61, 255, 134, ${0.13 * (1 - k / N)})`; ctx.fill();
+      }
+      const t = -Math.PI / 2 + angBarrido;
+      ctx.beginPath(); ctx.moveTo(g.ox, g.oy); ctx.lineTo(g.ox + Math.cos(t) * R, g.oy + Math.sin(t) * R);
+      ctx.strokeStyle = "rgba(61, 255, 134, 0.75)"; ctx.lineWidth = 1.5; ctx.stroke(); ctx.lineWidth = 1;
+    }
+
+    const ahora = performance.now();
+    const viejo = !datos || ahora - tDatos > 1500;
+
+    // estelas: el historial de las pistas que se enseñan
+    if (cfg.estelas && !viejo) {
+      for (const p of datos.pistas) {
+        const e2 = historial.get(p.i) || [];
+        for (let k = 1; k < e2.length; k++) {
+          const edad = (ahora - e2[k].tl) / (HISTORIAL_S * 1000);
+          const [x1, y1] = aPantalla(g, e2[k - 1].x, e2[k - 1].y);
+          const [x2, y2] = aPantalla(g, e2[k].x, e2[k].y);
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+          ctx.strokeStyle = `rgba(61, 255, 134, ${0.45 * (1 - edad)})`; ctx.lineWidth = 2; ctx.stroke();
+        }
+      }
+      ctx.lineWidth = 1;
+    }
+
+    // verde: quieto · ámbar: se acerca · cian: se aleja · violeta: cruza (se mueve, pero no hacia ni desde el radar)
+    const colorPista = p => mov(p) < 0.5 ? C("--fosforo") : p.v < -0.3 ? C("--ambar") : p.v > 0.3 ? C("--cian") : C("--violeta");
+    function blip(p, alfa) {
+      if (p.r > cfg.alcance) return;
+      const [sx, sy] = aPantalla(g, p.x, p.y);
+      const color = colorPista(p);
+      ctx.save();
+      ctx.globalAlpha = alfa;
+      ctx.shadowColor = color; ctx.shadowBlur = 10;
+      ctx.fillStyle = ctx.strokeStyle = color;
+      ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, 2 * Math.PI);
+      if (p.ok === false) { ctx.lineWidth = 2; ctx.stroke(); } else ctx.fill();   // hueco: no válida (fuera de su carril)
+      // rayita hacia donde se mueve: la velocidad real; si aún no se sabe, la radial (desde o hacia el radar)
+      const vel = mov(p);
+      if (vel >= 0.5) {
+        const [ux, uy] = p.vm > 0 ? [p.vx, p.vy] : [p.v * p.x / (p.r || 1), p.v * p.y / (p.r || 1)];
+        const [ex, ey] = aPantalla(g, p.x + ux, p.y + uy);
+        const lon = Math.min(40, 10 + 10 * vel), k = lon / (Math.hypot(ex - sx, ey - sy) || 1);
+        ctx.lineWidth = 2; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + (ex - sx) * k, sy + (ey - sy) * k); ctx.stroke();
+      }
+      ctx.restore();
+      if (cfg.etiquetas && alfa > 0.5) {
+        ctx.fillStyle = C("--texto"); ctx.textAlign = "left"; ctx.font = letra + "px " + C("--mono");
+        ctx.fillText(pequeno ? `${p.r.toFixed(1)} m` : `${p.r.toFixed(1)} m  ${fmtAng(p.ang)}  ${fmtVel(p.v)}`,
+          sx + 8, sy - 8);
+      }
+    }
+    for (const [i, f] of fantasmas) {
+      const edad = (ahora - f.t) / 1000;
+      if (edad > 1) { fantasmas.delete(i); continue; }
+      blip(f.pista, 0.5 * (1 - edad));
+    }
+    if (!viejo) for (const p of datos.pistas) blip(p, 1);
+
+    // el radar
+    ctx.fillStyle = C("--fosforo");
+    ctx.fillRect(g.ox - 7, g.oy - 2, 14, 4);
+    if (viejo) {
+      ctx.fillStyle = C("--rojo"); ctx.textAlign = "center"; ctx.font = "13px " + C("--mono");
+      ctx.fillText("SIN DATOS DEL RADAR", g.ox, g.oy - R / 2);
+    }
+  }
+  requestAnimationFrame(dibujar);
+})();
+</script>
+</body>
+</html>

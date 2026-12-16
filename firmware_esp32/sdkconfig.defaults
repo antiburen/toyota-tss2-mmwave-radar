@@ -1,0 +1,17 @@
+# Configuración de partida del firmware del radar. Las contraseñas NO van aquí: van en secretos.defaults.
+CONFIG_IDF_TARGET="esp32c6"
+
+# DevKit de 8 MB (ESP32-C6-DevKitC-1-N8 o Waveshare ESP32-C6-DEV-KIT-N8), con 3 MB para el programa
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="particiones.csv"
+
+# Reloj de FreeRTOS a 1 ms: la cámara emulada manda cada 32, 50, 64, 500 y 1000 ms
+CONFIG_FREERTOS_HZ=1000
+
+# Servidor web: la página, /datos (hasta 4 navegadores a la vez) y las demás rutas
+CONFIG_LWIP_MAX_SOCKETS=16
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+
+# Hora por NTP cuando hay conexión con el móvil (sin ella, "t" de /datos cuenta desde el arranque)
+CONFIG_LWIP_SNTP_MAX_SERVERS=1

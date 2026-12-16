@@ -1,0 +1,32 @@
+Diagnóstico del radar · 2026-11-06 10:40:54 · canal can0 · petición 0x750 / respuesta 0x758 / subdirección 0x0F
+
+El radar responde: 7E 00
+
+--- Identificadores ---
+  F180 Software de arranque             (respuesta negativa: fuera de rango (no existe))
+  F181 Software de aplicación           01 38 38 32 31 46 33 33 30 31 32 30 30 00 00 00 00  |.8821F3301200....|
+  F182 Datos de aplicación              (respuesta negativa: fuera de rango (no existe))
+  F187 Número de recambio               (respuesta negativa: fuera de rango (no existe))
+  F188 Software de la ECU (número)      (respuesta negativa: fuera de rango (no existe))
+  F189 Versión de software              (respuesta negativa: fuera de rango (no existe))
+  F18A Proveedor                        (respuesta negativa: fuera de rango (no existe))
+  F18B Fecha de fabricación             (respuesta negativa: fuera de rango (no existe))
+  F18C Número de serie                  (oculto en la versión pública)
+  F190 VIN guardado                     (respuesta negativa: fuera de rango (no existe))
+  F191 Hardware (número)                (respuesta negativa: fuera de rango (no existe))
+  F192 Hardware del proveedor           (respuesta negativa: fuera de rango (no existe))
+  F193 Versión de hardware del proveedor (respuesta negativa: fuera de rango (no existe))
+  F194 Software del proveedor           (respuesta negativa: fuera de rango (no existe))
+  F195 Versión de software del proveedor (respuesta negativa: fuera de rango (no existe))
+  F197 Nombre del sistema               (respuesta negativa: fuera de rango (no existe))
+  F19E Fichero de descripción (ODX)     (respuesta negativa: fuera de rango (no existe))
+
+--- Códigos de avería (19 02 FF) ---
+  C1A1100  estado 0x10 (histórico)  ← Eje del haz desalineado
+  U010487  estado 0x28 (confirmado)  ← Sin comunicación con la cámara (bus privado) durante 10 s o más
+  U030557  estado 0x20 (histórico)  ← La información del vehículo no coincide con la que manda la cámara
+
+--- Códigos que el radar sabe generar (19 0A) ---
+  respuesta negativa: subfunción no soportada
+
+Guardado en: ~/radar_toyota/registros/diagnostico_20261106_104054.txt
