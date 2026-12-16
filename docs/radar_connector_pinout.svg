@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Denso 88210-33120 radar connector pinout</title>
+  <style>
+    .t { font-size: 20px; font-weight: 700; fill: #1b1f24; }
+    .s { font-size: 13px; fill: #57606a; }
+    .num { font-size: 24px; font-weight: 700; text-anchor: middle; }
+    .ofi { font-size: 12px; text-anchor: middle; }
+    .pin { font-size: 14px; font-weight: 700; fill: #1b1f24; }
+    .sig { font-size: 14px; fill: #1b1f24; }
+    .cod { font-size: 12px; fill: #57606a; font-family: Consolas, "SFMono-Regular", monospace; }
+    .nota { font-size: 12.5px; fill: #1b1f24; }
+    .cab { font-size: 11px; font-weight: 700; fill: #57606a; letter-spacing: .06em; }
+  </style>
+  <rect width="960" height="470" fill="#ffffff"/>
+
+  <text x="28" y="38" class="t">Radar connector pinout · Denso 88210-33120 (Toyota TSS2, connector A1)</text>
+  <text x="28" y="60" class="s">Radar socket viewed from the front, latch on top. Large number = project numbering used in the docs; (small) = official Toyota numbering, its mirror image.</text>
+
+  <!-- conector -->
+  <text x="215" y="96" class="s" text-anchor="middle">latch</text>
+  <rect x="175" y="102" width="80" height="22" rx="4" fill="#a8adb3"/>
+  <rect x="30" y="122" width="370" height="200" rx="20" fill="#2d3136"/>
+
+  <!-- fila de arriba: 1 2 3 4 (oficial 4 3 2 1) -->
+  <circle cx="95" cy="180" r="31" fill="#d0d4d9" stroke="#8c959f" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="95" y="183" class="num" fill="#57606a">1</text><text x="95" y="200" class="ofi" fill="#57606a">(4)</text>
+  <circle cx="175" cy="180" r="31" fill="#1f6feb"/>
+  <text x="175" y="183" class="num" fill="#ffffff">2</text><text x="175" y="200" class="ofi" fill="#dbe9ff">(3)</text>
+  <circle cx="255" cy="180" r="31" fill="#7cb9ff"/>
+  <text x="255" y="183" class="num" fill="#0b2a55">3</text><text x="255" y="200" class="ofi" fill="#0b2a55">(2)</text>
+  <circle cx="335" cy="180" r="31" fill="#0d1117" stroke="#ffffff" stroke-width="2"/>
+  <text x="335" y="183" class="num" fill="#ffffff">4</text><text x="335" y="200" class="ofi" fill="#c9d1d9">(1)</text>
+
+  <!-- fila de abajo: 5 6 7 8 (oficial 8 7 6 5) -->
+  <circle cx="95" cy="262" r="31" fill="#d73a49"/>
+  <text x="95" y="265" class="num" fill="#ffffff">5</text><text x="95" y="282" class="ofi" fill="#ffe3e6">(8)</text>
+  <circle cx="175" cy="262" r="31" fill="#d0d4d9" stroke="#8c959f" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="175" y="265" class="num" fill="#57606a">6</text><text x="175" y="282" class="ofi" fill="#57606a">(7)</text>
+  <circle cx="255" cy="262" r="31" fill="#c9a7ff"/>
+  <text x="255" y="265" class="num" fill="#2e1065">7</text><text x="255" y="282" class="ofi" fill="#2e1065">(6)</text>
+  <circle cx="335" cy="262" r="31" fill="#6f42c1"/>
+  <text x="335" y="265" class="num" fill="#ffffff">8</text><text x="335" y="282" class="ofi" fill="#eadcff">(5)</text>
+
+  <text x="30" y="346" class="s">Mating plug (harness side): Toyota 90980-12520</text>
+  <text x="30" y="364" class="s">(Sumitomo TS 025 sealed), terminals Sumitomo 8100-3455,</text>
+  <text x="30" y="382" class="s">wire seals 7165-1312.</text>
+
+  <!-- tabla -->
+  <text x="440" y="100" class="cab">PIN</text>
+  <text x="530" y="100" class="cab">SIGNAL (TOYOTA CODE)</text>
+  <text x="726" y="100" class="cab">HARNESS WIRE</text>
+  <text x="830" y="100" class="cab">CONNECT TO</text>
+  <line x1="440" y1="108" x2="940" y2="108" stroke="#d0d7de"/>
+
+  <g>
+    <circle cx="452" cy="128" r="10" fill="#d73a49"/>
+    <text x="470" y="133" class="pin">5 (8)</text>
+    <text x="530" y="133" class="sig">+12 V ignition</text><text x="645" y="133" class="cod">IGB</text>
+    <rect x="726" y="122" width="22" height="12" rx="3" fill="#d73a49"/><text x="754" y="133" class="cod">R</text>
+    <text x="830" y="133" class="sig">+12 V, 1 A fuse</text>
+  </g>
+  <g>
+    <circle cx="452" cy="162" r="10" fill="#0d1117"/>
+    <text x="470" y="167" class="pin">4 (1)</text>
+    <text x="530" y="167" class="sig">Ground</text><text x="645" y="167" class="cod">SGND</text>
+    <rect x="726" y="156" width="22" height="12" rx="3" fill="#ffffff" stroke="#1b1f24"/><rect x="726" y="160" width="22" height="4" fill="#1b1f24"/><text x="754" y="167" class="cod">W-B</text>
+    <text x="830" y="167" class="sig">Supply −, CAN GND</text>
+  </g>
+  <g>
+    <circle cx="452" cy="196" r="10" fill="#6f42c1"/>
+    <text x="470" y="201" class="pin">8 (5)</text>
+    <text x="530" y="201" class="sig">Private CAN H</text><text x="645" y="201" class="cod">CA1P</text>
+    <rect x="726" y="190" width="22" height="12" rx="3" fill="#b5e48c" stroke="#7aa35a"/><text x="754" y="201" class="cod">LG</text>
+    <text x="830" y="201" class="sig">Camera bus H</text>
+  </g>
+  <g>
+    <circle cx="452" cy="230" r="10" fill="#c9a7ff"/>
+    <text x="470" y="235" class="pin">7 (6)</text>
+    <text x="530" y="235" class="sig">Private CAN L</text><text x="645" y="235" class="cod">CA1N</text>
+    <rect x="726" y="224" width="22" height="12" rx="3" fill="#8250df"/><text x="754" y="235" class="cod">V</text>
+    <text x="830" y="235" class="sig">Camera bus L</text>
+  </g>
+  <g>
+    <circle cx="452" cy="264" r="10" fill="#1f6feb"/>
+    <text x="470" y="269" class="pin">2 (3)</text>
+    <text x="530" y="269" class="sig">Vehicle CAN H</text><text x="645" y="269" class="cod">CA2H</text>
+    <rect x="726" y="258" width="22" height="12" rx="3" fill="#ffffff" stroke="#1b1f24"/><text x="754" y="269" class="cod">W</text>
+    <text x="830" y="269" class="sig">Diag. bus H</text>
+  </g>
+  <g>
+    <circle cx="452" cy="298" r="10" fill="#7cb9ff"/>
+    <text x="470" y="303" class="pin">3 (2)</text>
+    <text x="530" y="303" class="sig">Vehicle CAN L</text><text x="645" y="303" class="cod">CA2L</text>
+    <rect x="726" y="292" width="22" height="12" rx="3" fill="#1b1f24"/><text x="754" y="303" class="cod">B</text>
+    <text x="830" y="303" class="sig">Diag. bus L</text>
+  </g>
+  <g>
+    <circle cx="452" cy="332" r="10" fill="#d0d4d9" stroke="#8c959f" stroke-dasharray="3 2"/>
+    <text x="470" y="337" class="pin">1 (4)</text>
+    <text x="530" y="337" class="sig">Internal ground</text>
+    <text x="830" y="337" class="sig">Leave free</text>
+  </g>
+  <g>
+    <circle cx="452" cy="366" r="10" fill="#d0d4d9" stroke="#8c959f" stroke-dasharray="3 2"/>
+    <text x="470" y="371" class="pin">6 (7)</text>
+    <text x="530" y="371" class="sig">Not used</text>
+    <text x="830" y="371" class="sig">Leave free</text>
+  </g>
+
+  <line x1="28" y1="404" x2="940" y2="404" stroke="#d0d7de"/>
+  <text x="28" y="428" class="nota">Both CAN buses run at 500 kbit/s. Private (camera) bus: the radar has a 120 Ω terminator inside, add one 120 Ω at the other end.</text>
+  <text x="28" y="450" class="nota">Vehicle bus: not terminated by the radar (27.7 kΩ between pins 2 and 3), needs 120 Ω at each end. Supply 10–16 V, about 0.4 A.</text>
+</svg>

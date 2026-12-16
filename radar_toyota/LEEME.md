@@ -174,6 +174,8 @@ Necesitan `pycapnp` y `zstandard`, y el esquema de openpilot (`log.capnp`, `cust
 
 ## Esquema eléctrico
 
+![Esquema eléctrico del montaje de banco](esquema_electrico.svg)
+
 Dibujo: [`esquema_electrico.svg`](esquema_electrico.svg). Esta sección es la referencia: si algo no cuadra con el dibujo, manda esta.
 
 ### Componentes
@@ -189,6 +191,8 @@ Dibujo: [`esquema_electrico.svg`](esquema_electrico.svg). Esta sección es la re
 ### Numeración del conector del radar
 
 **Numeración del proyecto**: conector del radar mirado de frente, con la pestaña de enganche arriba. Entre paréntesis, la oficial del manual (lado del sensor), que es la misma leída en espejo:
+
+![Pinout del conector del radar, con las dos numeraciones, señales, códigos Toyota y colores del mazo](../docs/radar_connector_pinout.svg)
 
 ```
 Proyecto:        1  2  3  4        Oficial:   4  3  2  1

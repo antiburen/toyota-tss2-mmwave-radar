@@ -57,6 +57,8 @@ Details: [`radar_toyota/LEEME.md`](radar_toyota/LEEME.md) and the session report
 
 ### Radar connector pinout
 
+![Radar connector pinout: both numberings, signals, Toyota codes and harness wire colours](docs/radar_connector_pinout.svg)
+
 Official numbering (Toyota manual, sensor side) and the numbering used throughout this project's documentation (connector seen from the front, latch up). The two are mirror images.
 
 | Official pin | Project pin | Signal |
@@ -73,6 +75,10 @@ Official numbering (Toyota manual, sensor side) and the numbering used throughou
 Both buses run at 500 kbit/s.
 - **Private bus:** the radar already contains a 120 Ω terminator, so it only needs one more.
 - **Vehicle bus:** the radar does not terminate it, so it needs 120 Ω at each end.
+
+### Bench wiring (Raspberry Pi + Waveshare 2-CH CAN HAT)
+
+![Bench wiring diagram: radar, 12 V supply with 1 A fuse, CAN terminations and the CAN HAT (labels in Spanish)](radar_toyota/esquema_electrico.svg)
 
 ## Quick start (Raspberry Pi)
 
