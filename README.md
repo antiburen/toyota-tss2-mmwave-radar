@@ -4,7 +4,9 @@
 
 *[Versión en español más abajo](#español).*
 
-![ESP32-C6 carrier board, top render](placa/render/v1_ruteada_top.png)
+![A car driving around the test field, tracked by the radar and replayed in the web display](docs/radar_car_demo.gif)
+
+*Real data: a car driving around a 70 m field, recorded with the radar on a tripod and replayed in the web display (80 m range, ±60°). Hollow circles are tracks that the radar itself flags as not valid because they are outside its lane. Cyan means receding and amber approaching. The green dot at 73 m is the fence at the end of the field.*
 
 ## What works
 
@@ -14,6 +16,8 @@
   - colour by motion: approaching, receding, or crossing;
   - "real" speed estimated from track displacement, because the radar only reports radial speed;
   - optional display of tracks the radar flags as not valid.
+
+  ![Web radar display: sector view, controls and track table](docs/web_display.png)
 - **UDS diagnostics** on the vehicle bus (0x750/0x758, extended address 0x0F): software ID, DTCs, live data DIDs.
 - **ESP32-C6 firmware** ([`firmware_esp32/`](firmware_esp32)) that replaces the Pi: camera emulation, track decoding, its own Wi-Fi access point serving the same display, battery monitoring and UDS diagnostics. It has been tested on a PC against the field recordings but not yet against a real radar.
 - **ESP32-C6 carrier board** ([`placa/`](placa)), generated from a Python script in KiCad 10:
@@ -23,6 +27,8 @@
   - JLCPCB and PCBWay fabrication files.
 
   It is routed and has passed an independent review, but has not been fabricated yet.
+
+  ![ESP32-C6 carrier board, top render](placa/render/v1_ruteada_top.png)
 - **Field recordings and analysis**: raw `candump` logs of both buses plus the decoded tracks, from two outdoor sessions ([`radar_toyota/registros/`](radar_toyota/registros)). There is also an offline [demo](radar_toyota/demo/demo_radar.html) that replays the key moments in the radar display.
 
 ## What we learned about the radar
@@ -110,6 +116,11 @@ This is an independent hobby project. It is not affiliated with or endorsed by T
 ## Español
 
 **Un radar frontal Toyota Safety Sense 2.0 de desguace (Denso 88210-33120, 77 GHz) convertido en un radar de detección por ondas milimétricas que funciona solo.** Lo despierta emulando por CAN la cámara del parabrisas, decodifica sus pistas y las enseña en directo en una pantalla web de radar. En el banco funciona con una Raspberry Pi y un HAT CAN, y para usarlo en el campo con batería hay una placa propia con un ESP32-C6. La idea final es un radar giratorio de aspecto militar.
+
+El GIF de arriba son datos reales: un coche dando la vuelta a una explanada de 70 m, grabado con el radar en un trípode y reproducido en la pantalla web.
+- **Círculos huecos:** pistas que el propio radar marca como no válidas porque están fuera de su carril.
+- **Colores:** cian, se aleja; ámbar, se acerca.
+- **Punto verde a 73 m:** la verja del fondo.
 
 - **Qué funciona y qué hemos aprendido:** las tablas de arriba. En resumen:
   - sigue a una persona hasta unos 70 m;
